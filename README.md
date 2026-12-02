@@ -1,47 +1,74 @@
-# RoveBeetle
+# discord-utcp
 
 ![logo](./assets/logo.png)
 
-A TypeScript template for publishing a typed client for a set of UTCP tools.
-The generator reads a UTCP manual and writes one function per tool, and a
-client given the wrong credentials does not compile.
+A typed client for the Discord REST API (v10), one function per endpoint,
+generated with [RoveBeetle](https://github.com/Smiduweorc/RoveBeetle) from
+Discord's OpenAPI spec converted to a UTCP manual. A client built without
+`DISCORD_BOT_TOKEN` does not compile.
 
-The published client needs Node 22 or later, or Bun 1.4.4 or later.
-`npm run generate` needs Node.
+> **Disclaimer:** This is an unofficial project, not affiliated with or
+> endorsed by Discord. It is meant for personal use and testing only. It is
+> generated from Discord's preview OpenAPI spec and has not been checked
+> against the live API, so some endpoints may be wrong or out of date. Use it
+> at your own risk, and follow Discord's Developer Terms and rate limits.
 
-> There are known issues regarding the usage of rove beetle on windows. We intend to fix this first, avoid using rove beetle for now till we give the all clear (if you are on windows).
+> I was also considering making a scheduled action to check if there are changes,
+> but I realized that the spec is still only in preview.
 
-## Start
+It covers REST only. There is no Gateway (websocket) support, so it cannot
+receive events.
 
-1. Copy this repository, `git init`, then `npm install`.
-2. Edit `rovebeetle.config.ts`. This is all of it:
+Needs Node 22 or later, or Bun 1.4.4 or later.
 
-   ```ts
-   export default {
-   	// A path, an https URL, or a UTCP manual call template to discover it.
-   	manual: "./manual.json",
-   	// The protocols this package may speak. No default.
-   	protocols: ["http", "sse"],
-   	names: { get_forecast: "forecast" }, // optional renames
-   	skip: [], // optional tools to leave out
-   	// graphql: { depth: 2 }, // required when discovering from GraphQL
-   };
-   ```
+> There are known issues on Windows. Avoid it there for now.
 
-3. Run `npm run generate`, review the diff, and publish under your own name.
+## Install
+
+```sh
+npm install @smiduweorc/discord-utcp
+```
+
+## Use
 
 ```ts
-import { getForecast } from "@acme/weather";
-import { HttpClient } from "@acme/weather/http";
+import { createMessage, getMyUser } from "@smiduweorc/discord-utcp";
+import { HttpClient } from "@smiduweorc/discord-utcp/http";
 
-const weather = new HttpClient({
-	variables: { WEATHER_API_KEY: key },
+const discord = new HttpClient({
+	variables: { DISCORD_BOT_TOKEN: token },
 	maxResponseBytes: 1_048_576,
 });
-const forecast = await weather.call(getForecast({ city: "Oslo" }), {
+
+const me = await discord.call(getMyUser(), {
 	signal: AbortSignal.timeout(5_000),
 });
+
+await discord.call(
+	createMessage({ channel_id: "123", body: { content: "hello" } }),
+	{ signal: AbortSignal.timeout(5_000) },
+);
 ```
+
+The token is sent as `Authorization: Bot <token>`.
+
+## The UTCP manual
+
+The package ships the manual itself, for UTCP clients and agents that load
+manuals directly:
+
+```ts
+import { readFile } from "node:fs/promises";
+
+const path = new URL("../discord.utcp.json", import.meta.resolve("@smiduweorc/discord-utcp"));
+const manual = JSON.parse(await readFile(path, "utf8"));
+```
+
+## Regenerating
+
+`discord.json` is Discord's OpenAPI document and `discord.utcp.json` the
+converted manual. After replacing the manual, run `npm run generate` and
+review the diff.
 
 ## Not included
 
