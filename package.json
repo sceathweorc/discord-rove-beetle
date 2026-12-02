@@ -1,5 +1,5 @@
 {
-	"name": "@smiduweorc/discord-utcp",
+	"name": "smiduweorc-discord-utcp",
 	"version": "0.1.0",
 	"description": "Unofficial typed Discord REST API client for UTCP, generated from Discord's OpenAPI spec. For personal use and testing.",
 	"type": "module",

@@ -26,14 +26,14 @@ Needs Node 22 or later, or Bun 1.4.4 or later.
 ## Install
 
 ```sh
-npm install @smiduweorc/discord-utcp
+npm install smiduweorc-discord-utcp
 ```
 
 ## Use
 
 ```ts
-import { createMessage, getMyUser } from "@smiduweorc/discord-utcp";
-import { HttpClient } from "@smiduweorc/discord-utcp/http";
+import { createMessage, getMyUser } from "smiduweorc-discord-utcp";
+import { HttpClient } from "smiduweorc-discord-utcp/http";
 
 const discord = new HttpClient({
 	variables: { DISCORD_BOT_TOKEN: token },
@@ -60,7 +60,7 @@ manuals directly:
 ```ts
 import { readFile } from "node:fs/promises";
 
-const path = new URL("../discord.utcp.json", import.meta.resolve("@smiduweorc/discord-utcp"));
+const path = new URL("../discord.utcp.json", import.meta.resolve("smiduweorc-discord-utcp"));
 const manual = JSON.parse(await readFile(path, "utf8"));
 ```
 
