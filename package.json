@@ -1,7 +1,7 @@
 {
-	"name": "@smiduweorc/rove-beetle-template",
-	"version": "1.0.1",
-	"description": "TypeScript skeleton for typed UTCP clients, with a generator that writes one function per tool from a UTCP manual.",
+	"name": "@smiduweorc/discord-utcp",
+	"version": "0.1.0",
+	"description": "Unofficial typed Discord REST API client for UTCP, generated from Discord's OpenAPI spec. For personal use and testing.",
 	"type": "module",
 	"sideEffects": false,
 	"main": "dist/index.js",
@@ -20,7 +20,8 @@
 		"node": ">=22"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"discord.utcp.json"
 	],
 	"scripts": {
 		"build": "tsc",
@@ -37,14 +38,14 @@
 		"test:dist:bun": "bun test tests/dist"
 	},
 	"keywords": [
-		"typescript",
-		"esm",
-		"template",
+		"discord",
+		"discord-api",
+		"discord-rest",
 		"utcp",
 		"tool-calling",
 		"api-client",
+		"typescript",
 		"codegen",
-		"mcp",
 		"smiduweorc"
 	],
 	"author": "",
