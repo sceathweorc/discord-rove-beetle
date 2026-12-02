@@ -352,16 +352,16 @@ test("nothing reachable from the root or a portable subpath imports a node: modu
 
 test("a generated tool works through the built root and http subpath", async () => {
 	const client = new http.HttpClient({
-		variables: { WEATHER_API_KEY: "k" },
+		variables: { DISCORD_BOT_TOKEN: "k" },
 		maxResponseBytes: 4096,
 		transport: async (request) =>
-			new Response(JSON.stringify({ url: request.url, key: request.headers.get("x-api-key") }), {
+			new Response(JSON.stringify({ url: request.url, key: request.headers.get("authorization") }), {
 				headers: { "content-type": "application/json" },
 			}),
 	});
-	assert.deepEqual(await client.call(pkg.getForecast({ city: "Oslo" })), {
-		url: "https://api.example.com/v1/forecast/Oslo",
-		key: "k",
+	assert.deepEqual(await client.call(pkg.getMyUser()), {
+		url: "https://discord.com/api/v10/users/@me",
+		key: "Bot k",
 	});
 });
 
