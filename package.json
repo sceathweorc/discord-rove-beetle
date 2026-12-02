@@ -14,10 +14,6 @@
 		"./http": {
 			"types": "./dist/types/http.d.ts",
 			"default": "./dist/http.js"
-		},
-		"./sse": {
-			"types": "./dist/types/sse.d.ts",
-			"default": "./dist/sse.js"
 		}
 	},
 	"engines": {

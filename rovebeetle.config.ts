@@ -9,8 +9,8 @@ import type { GeneratorConfig } from "./tools/generator/config.js";
  * `src/tools/` before replacing it.
  */
 const config: GeneratorConfig = {
-	manual: "./tests/generator/fixtures/weather.json",
-	protocols: ["http", "sse"],
+	manual: "./discord.utcp.json",
+	protocols: ["http"],
 };
 
 export default config;
