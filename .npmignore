@@ -1,5 +1,5 @@
 # Backstop for the "files" allowlist in package.json, which already limits the
-# published tarball to dist/.
+# published tarball to dist/ and discord.utcp.json.
 /src
 /tests
 /tools
@@ -7,6 +7,7 @@
 /guides
 /assets
 /docs
+/discord.json
 node_modules
 eslint*
 tsconfig.json
@@ -18,3 +19,4 @@ release.sh
 .nvmrc
 .vscode
 .github
+.gitattributes
